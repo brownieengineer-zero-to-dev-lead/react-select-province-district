@@ -11,6 +11,22 @@ function App() {
   const [districts, setDistricts] = useState([]);
   const [selectedDistrict, setSelectedDistrict] = useState('');
 
+  useEffect(() => {
+    // ถ้ายังไม่ได้เลือกจังหวัด ให้เคลียร์ค่าอำเภอทั้งหมด
+    if (!selectedProvince) {
+      setDistricts([]);
+      setSelectedDistrict('');
+      return;
+    }
+
+    // ทำงานเมื่อ selectedProvince เปลี่ยนแปลง (เช่น ดึงข้อมูลใหม่ หรือกรองข้อมูล)
+    const availableDistricts = locationData[selectedProvince] || [];
+    setDistricts(availableDistricts);
+    
+    // จุดสำคัญ: ต้องล้างค่าอำเภอเก่าออก ไม่งั้นจะเกิดบั๊กข้ามจังหวัด!
+    setSelectedDistrict(''); 
+  }, [selectedProvince]); // Check ว่ามีการเลือกจังหวัดไหม
+
   return (
     <div style={{ maxWidth: '400px', margin: '50px auto', fontFamily: 'sans-serif' }}>
       <h2>เลือกพื้นที่บริการ</h2>
